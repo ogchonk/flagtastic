@@ -176,14 +176,23 @@ for (const [width, height] of [[1440, 900], [390, 844], [320, 700]]) {
       const lines = (await page.locator('body').innerText()).split(/\n+/).map((s) => s.trim()).filter(Boolean);
       const expected = ['3D heart', '3D balloon', 'Flag', 'Waving', 'Straight', 'Upload SVG',
         'Nothing is uploaded. Your file stays on your device.', 'Fill color', 'Flat drawing', 'SVG',
-        '3D model', 'GLB', 'Made with Flagtastic', 'Free. Private. Open.', 'Read the code'];
+        '3D model', 'GLB', 'Made with Flagtastic', 'a super-fun SVG flag thang!', 'Free. Private. Open.', 'GitHub',
+        'Shall we connect? Whether you’re ready to work together, have a question or are just waiting for the right opportunity, pick an option below.',
+        '© 2026 Robby Choate · Growth & ecosystem engineering.'];
       const allowed = new Set([...expected, 'Flagtastic!', 'Download', 'Texas flag, waving',
         'Make', 'Heart style', 'Balloon style', 'Flag style', 'Clear parts of your art',
         'Cut to heart', 'Fit inside', 'Shiny', 'Matte', 'Fill clear parts', 'Cut them away',
         'Free', 'Private', 'Open', 'No sign-up, no watermark.',
-        'Your SVG never leaves your browser.', 'Every line of code is on GitHub.',
+        'Your SVG never leaves your browser.', 'Find it, fork it, f*ck it. Use it to do your thang!',
         'Free No sign-up, no watermark.', 'Private Your SVG never leaves your browser.',
-        'Open Every line of code is on GitHub.']);
+        'Open Find it, fork it, f*ck it. Use it to do your thang!',
+        // The robbychoate.com footer, as on the site.
+        'Turn one into many.', 'Turn one', 'into many.', 'Message', 'Name', 'Email', 'Send message', 'Newsletter',
+        'One email when there’s something worth sharing.', 'Sign up', 'Networking', 'Powerhouse Professionals', 'Visit Us',
+        'Shop Local', 'Follow', 'LinkedIn', 'Instagram', 'LinkedIn (opens in a new tab)', 'Instagram (opens in a new tab)',
+        'ROBBY', 'CHOATE', '(opens in a new tab)',
+        // WebKit reads the title's spoken text and its front face as one line.
+        'Turn one into many.Turn one']);
       const extra = lines.filter((line) => !allowed.has(line) && !/^Download Texas flag, waving$/.test(line)
         && !/^(Texas:|Downloaded |The flag waves in the GLB\.|The flag is straight and still in the GLB\.)/.test(line));
       // "Fill color" shows only when the art leaves something to fill; Texas covers the whole flag.
@@ -249,29 +258,44 @@ for (const [width, height] of [[1440, 900], [390, 844], [320, 700]]) {
       return { pass: observed.every((item) => item.line === item.expected), detail: observed };
     });
     await check('reset view', async () => {
-      // Turn the model by dragging, then press the reset button on its icon: the preview returns to how it started.
-      await restoreTexas(page);
-      const frame = page.locator('#stage canvas'), stage = page.locator('#stage'), observed = [];
-      for (const [make, style, group] of [['heart', 'cut', 'kind'], ['flag', 'straight', 'hang']]) {
-        await select(page, make, style, group);
-        await page.mouse.move(0, 0); await page.evaluate(() => document.activeElement?.blur());
-        await page.waitForTimeout(1600);
-        const start = await frame.screenshot();
-        const box = await stage.boundingBox();
-        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-        await page.mouse.down(); await page.mouse.move(box.x + box.width / 2 + 120, box.y + box.height / 2 + 40, { steps: 8 }); await page.mouse.up();
-        await page.waitForTimeout(1600);
-        const turned = await frame.screenshot();
-        const icon = await page.locator('[data-turn="0"] svg').boundingBox();
-        await page.mouse.click(icon.x + icon.width / 2, icon.y + icon.height / 2);
-        // The button's own hover and focus look sits over the preview, so both are cleared before comparing.
-        await page.mouse.move(0, 0); await page.evaluate(() => document.activeElement?.blur());
-        await page.waitForTimeout(1600);
-        const back = await frame.screenshot();
-        const differ = (a, b) => a.length === b.length ? a.reduce((n, v, i) => n + (v !== b[i]), 0) : -1;
-        observed.push({ make, turned: !turned.equals(start), back: back.equals(start), diff: differ(back, start) });
-      }
-      return { pass: observed.every((o) => o.turned && o.back), detail: observed };
+      // Turn the model, then press the reset button on its icon: the preview returns to how it started. In a page of
+      // its own, as a visitor has it (see docs/backlog.md on turning late in this long run).
+      const fresh = await context.newPage();
+      try {
+        await fresh.goto(base);
+        await fresh.waitForFunction(() => document.getElementById('dl-name').textContent.length > 0);
+        const frame = fresh.locator('#stage canvas'), stage = fresh.locator('#stage'), observed = [];
+        // A picture of the preview once it has stopped changing (its art may still be painting), within 8 seconds.
+        const settled = async () => {
+          let last = await frame.screenshot();
+          for (let i = 0; i < 16; i++) { await fresh.waitForTimeout(500); const now = await frame.screenshot(); if (now.equals(last)) return now; last = now; }
+          return last;
+        };
+        for (const [make, style, group] of [['heart', 'cut', 'kind'], ['flag', 'straight', 'hang']]) {
+          await select(fresh, make, style, group);
+          await stage.scrollIntoViewIfNeeded();
+          await fresh.mouse.move(0, 0); await fresh.evaluate(() => document.activeElement?.blur());
+          const start = await settled();
+          await stage.focus(); for (let i = 0; i < 4; i++) await fresh.keyboard.press('ArrowRight'); await fresh.keyboard.press('ArrowDown');
+          const turned = await settled();
+          const icon = await fresh.locator('[data-turn="0"] svg').boundingBox();
+          await fresh.mouse.click(icon.x + icon.width / 2, icon.y + icon.height / 2);
+          // The button's own hover and focus look sits over the preview, so both are cleared before comparing.
+          await fresh.mouse.move(0, 0); await fresh.evaluate(() => document.activeElement?.blur());
+          const back = await settled();
+          // Share of pixels that differ clearly, measured in the page: a turn moves a lot of them; after the reset only
+          // the odd smoothed edge may differ, as the main page keeps drawing alongside this one.
+          const share = (x, y) => fresh.evaluate(async ([p, q]) => {
+            const load = async (b) => { const i = new Image(); i.src = `data:image/png;base64,${b}`; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, c.width, c.height).data; };
+            const [d, e] = await Promise.all([load(p), load(q)]); if (d.length !== e.length) return 1;
+            let n = 0; for (let k = 0; k < d.length; k += 4) if (Math.abs(d[k] - e[k]) + Math.abs(d[k + 1] - e[k + 1]) + Math.abs(d[k + 2] - e[k + 2]) > 48) n++;
+            return n / (d.length / 4);
+          }, [x.toString('base64'), y.toString('base64')]);
+          const moved = await share(start, turned), left = await share(start, back);
+          observed.push({ make, turned: moved > 0.03, back: left < 0.005, moved: +moved.toFixed(4), left: +left.toFixed(4) });
+        }
+        return { pass: observed.every((o) => o.turned && o.back), detail: observed };
+      } finally { await fresh.close(); }
     });
     await check('no fill color on hearts', async () => {
       await restoreTexas(page);

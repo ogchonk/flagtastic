@@ -276,6 +276,21 @@ new IntersectionObserver(([seen]) => {
   if (seen.isIntersecting && sky.childElementCount) { made.style.setProperty('--rise', `${made.offsetHeight}px`); made.classList.add('up'); } else made.classList.remove('up');
 }, { threshold: 0.3 }).observe(made);
 
+// The footer: its title turns over when it comes into view, and its forms check their fields. They are not
+// connected to a mail or newsletter service yet, so nothing is sent, and they say so.
+const foot = document.querySelector('.foot');
+new IntersectionObserver(([seen]) => foot.classList.toggle('over', seen.isIntersecting), { threshold: 0.6 }).observe(foot.querySelector('.flip-h'));
+for (const form of foot.querySelectorAll('form[data-connect]')) {
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const said = form.querySelector('.said'), fields = [...form.elements].filter((f) => f.willValidate);
+    for (const f of fields) f.setAttribute('aria-invalid', String(!f.checkValidity()));
+    const wrong = fields.find((f) => !f.checkValidity());
+    if (wrong) { said.textContent = wrong.type === 'email' && wrong.value ? 'Please enter a valid email address.' : 'Please fill in every field.'; wrong.focus(); return; }
+    said.textContent = 'This form isn’t connected yet, so nothing was sent.';
+  });
+}
+
 // The page opens on Texas, flying and waving.
 if (renderer) {
   for (const [n, v] of [['make', 'flag'], ['hang', 'waving']]) document.querySelector(`[name=${n}][value=${v}]`).checked = true;
