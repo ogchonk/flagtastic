@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="720" viewBox="0 0 1200 720"
+     role="img" aria-label="Flag of Tennessee">
+  <title>Flag of Tennessee</title>
+  <desc>Three white stars in a blue disc on a crimson field with a blue bar at the fly.</desc>
+  <metadata>Flag of Tennessee. Flag Hearts — US States collection. © 2026 Robby Choate.</metadata>
+
+  <g id="tennessee--field" fill="#CC0000">
+    <path d="M 0,0 L 1200,0 L 1200,720 L 0,720 Z"></path>
+  </g>
+  <g id="tennessee--fly-bar">
+    <path d="M 1110,0 L 1200,0 L 1200,720 L 1110,720 Z" fill="#FFFFFF"></path>
+    <path d="M 1125,0 L 1200,0 L 1200,720 L 1125,720 Z" fill="#002D65"></path>
+  </g>
+  <g id="tennessee--circle">
+    <path d="M 750,360 A 195,195 0 0,1 555,555 A 195,195 0 0,1 360,360 A 195,195 0 0,1 555,165 A 195,195 0 0,1 750,360 Z" fill="#FFFFFF"></path>
+    <path d="M 735,360 A 180,180 0 0,1 555,540 A 180,180 0 0,1 375,360 A 180,180 0 0,1 555,180 A 180,180 0 0,1 735,360 Z" fill="#002D65"></path>
+  </g>
+  <g id="tennessee--stars" fill="#FFFFFF">
+    <path d="M 552.68,367.13 L 502.72,435.9 L 537.1,460.88"></path>
+    <path d="M 552.68,367.13 L 552.68,452.13 L 510.18,452.13"></path>
+    <path d="M 611.42,447.97 L 530.58,421.71 L 517.44,462.13"></path>
+    <path d="M 611.42,447.97 L 530.58,474.24 L 517.44,433.82"></path>
+    <path d="M 552.68,528.81 L 552.68,443.81 L 510.18,443.81"></path>
+    <path d="M 552.68,528.81 L 502.72,460.05 L 537.1,435.07"></path>
+    <path d="M 457.65,497.93 L 538.49,471.67 L 525.36,431.25"></path>
+    <path d="M 457.65,497.93 L 507.61,429.17 L 541.99,454.15"></path>
+    <path d="M 457.65,398.01 L 507.61,466.78 L 541.99,441.8"></path>
+    <path d="M 457.65,398.01 L 538.49,424.28 L 525.36,464.7"></path>
+    <path d="M 549.98,354.43 L 515.41,276.78 L 476.58,294.06"></path>
+    <path d="M 549.98,354.43 L 476.37,311.93 L 497.62,275.12"></path>
+    <path d="M 450.61,364.87 L 513.77,308 L 485.33,276.41"></path>
+    <path d="M 450.61,364.87 L 468.28,281.73 L 509.85,290.56"></path>
+    <path d="M 409.96,273.59 L 483.58,316.09 L 504.83,279.28"></path>
+    <path d="M 409.96,273.59 L 494.5,264.7 L 498.94,306.97"></path>
+    <path d="M 484.22,206.72 L 466.55,289.87 L 508.12,298.7"></path>
+    <path d="M 484.22,206.72 L 518.79,284.38 L 479.97,301.66"></path>
+    <path d="M 570.76,256.69 L 486.22,265.57 L 490.66,307.84"></path>
+    <path d="M 570.76,256.69 L 507.59,313.56 L 479.15,281.98"></path>
+    <path d="M 562.34,358.44 L 646.87,367.33 L 651.31,325.06"></path>
+    <path d="M 562.34,358.44 L 635.95,315.94 L 657.2,352.75"></path>
+    <path d="M 602.98,267.16 L 620.65,350.3 L 662.22,341.46"></path>
+    <path d="M 602.98,267.16 L 666.15,324.03 L 637.71,355.62"></path>
+    <path d="M 702.35,277.6 L 628.74,320.1 L 649.99,356.91"></path>
+    <path d="M 702.35,277.6 L 667.78,355.25 L 628.96,337.97"></path>
+    <path d="M 723.13,375.34 L 659.96,318.46 L 631.52,350.05"></path>
+    <path d="M 723.13,375.34 L 638.6,366.46 L 643.04,324.19"></path>
+    <path d="M 636.59,425.3 L 671.17,347.65 L 632.34,330.36"></path>
+    <path d="M 636.59,425.3 L 618.92,342.16 L 660.49,333.32"></path>
+  </g>
+</svg>

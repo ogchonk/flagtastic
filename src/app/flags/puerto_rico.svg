@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="800" viewBox="0 0 1200 800"
+     role="img" aria-label="Flag of Puerto Rico">
+  <title>Flag of Puerto Rico</title>
+  <desc>Red, white and blue design.</desc>
+  <metadata>Flag of Puerto Rico. Flag Hearts — US States collection. © 2026 Robby Choate.</metadata>
+
+  <g id="puerto_rico--field">
+    <path d="M 0,0 L 1200,0 L 1200,800 L 0,800" fill="#EE0000"></path>
+    <path d="M 0,160 L 1200,160 L 1200,320 L 0,320 L 0,480 L 1200,480 L 1200,640 L 0,640" fill="#FFFFFF"></path>
+    <path d="M 0,0 L 692.8,400 L 0,800" fill="#0044FF"></path>
+  </g>
+  <g id="puerto_rico--star" fill="#FFFFFF">
+    <path d="M 230.93,266.67 L 152.53,507.87 L 357.73,358.8 L 104.13,358.8 L 309.33,507.87"></path>
+  </g>
+</svg>

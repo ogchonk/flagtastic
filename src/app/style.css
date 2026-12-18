@@ -1,0 +1,117 @@
+/* Flagtastic. The first screen is the whole tool: bunting, the name, and the tool in a framed window whose preview
+   never moves or changes size. Then "Made with Flagtastic" and "Free. Private. Open.".
+   Type sizes come only from the scale below (16, 18, 20, 24, 40; display 48/64/80 by width) and are never shrunk. */
+@font-face { font-family: "Bagel Fat One"; src: url("../../node_modules/@fontsource/bagel-fat-one/files/bagel-fat-one-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("../../node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+:root { --lime: #d0f442; --ink: #242b27; --cream: #f8f7f2; --caption: 16px; --small: 18px; --body: 20px; --card: 24px; --heading: 40px; --display: 64px; --top: 64px; }
+@media (max-width: 767px) { :root { --display: 48px; } } @media (min-width: 1280px) { :root { --display: 80px; } }
+* { box-sizing: border-box; min-width: 0; } [hidden] { display: none !important; }
+html, body { height: 100%; } body { margin: 0; background: var(--bg); color: var(--fg); font: var(--body)/1.5 "Schibsted Grotesk", system-ui, sans-serif; overflow-x: clip; }
+p, ul, h1 { margin: 0; } ul { padding: 0; list-style: none; } img, svg { display: block; } button, input { font: inherit; color: inherit; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible, #file:focus-visible + label, .seg input:focus-visible + span { outline: 3px solid var(--ring, #1559d6); outline-offset: 3px; }
+::selection { background: var(--lime); color: var(--ink); }
+
+/* The GitHub link */
+.gh { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: inherit; font-size: var(--caption); font-weight: 700; text-decoration: none; } .gh svg { width: 20px; height: 20px; } .gh:hover { text-decoration: underline; }
+
+/* The tool; only the settings scroll. */
+.tool { display: grid; grid-template-columns: 400px minmax(0, 1fr); height: calc(100dvh - var(--top)); }
+.panel { display: flex; flex-direction: column; gap: 20px; padding: 24px; background: var(--panel); overflow-y: auto; }
+.view { position: relative; display: grid; place-items: center; padding: 24px; }
+.frame { position: relative; width: 100%; height: 100%; max-height: 820px; border-radius: 20px; background: var(--stage, transparent); overflow: hidden; }
+#stage { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; } #stage:active { cursor: grabbing; } #stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#stage p { position: absolute; inset: 40% 2rem auto; text-align: center; }
+.turn { position: absolute; right: 16px; top: 16px; z-index: 2; } .turn button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); cursor: pointer; } .turn svg { width: 24px; height: 24px; } .turn button:hover { border-color: var(--fg); }
+
+/* Upload, the flag row and the switches */
+.pick { display: grid; } #file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+#file-label { display: grid; place-items: center; min-height: 64px; padding: 8px 24px; border-radius: 14px; background: var(--accent); color: var(--on-accent); font-size: var(--body); font-weight: 800; cursor: pointer; } #file-label:hover { filter: brightness(1.08); }
+.note { font-size: var(--caption); color: var(--mute); } #error:empty { display: none; } #error { padding: 10px 14px; border-radius: 10px; background: #ffe1d6; color: #3a1208; font-size: var(--caption); font-weight: 700; }
+.flags { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.flags button { display: grid; place-items: center; width: 100%; height: 56px; padding: 8px; border: 2px solid var(--line); border-radius: 12px; background: var(--chip, transparent); cursor: pointer; } .flags button:hover { border-color: var(--mute); }
+.flags img { max-width: 100%; max-height: 100%; border-radius: 2px; box-shadow: 0 1px 3px rgb(0 0 0 / .25); } .flags [aria-pressed=true] { border-color: var(--pick); }
+.seg { display: flex; gap: 4px; margin: 0; padding: 4px; border: 0; border-radius: 14px; background: var(--well); }
+.seg label { position: relative; flex: 1 1 0; } .seg input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+.seg span { display: grid; place-items: center; min-height: 48px; padding: 6px 4px; white-space: nowrap; border-radius: 10px; font-size: var(--small); font-weight: 700; text-align: center; }
+.seg input:checked + span { background: var(--on, #fff); color: var(--on-fg, var(--fg)); box-shadow: 0 1px 3px rgb(0 0 0 / .16); }
+.what { display: grid; gap: 8px; } .what .seg + .seg { background: none; padding: 0 4px; } .what .seg + .seg span { min-height: 44px; font-size: var(--caption); }
+#fits label:has([value=heart]) { display: none; } #fits:has([value=heart]:checked) label:has([value=cut]) span { background: var(--on, #fff); color: var(--on-fg, var(--fg)); box-shadow: 0 1px 3px rgb(0 0 0 / .16); }
+#made { display: flex; flex-direction: column; gap: 20px; }
+.color { display: flex; align-items: center; gap: 12px; font-size: var(--small); font-weight: 700; cursor: pointer; } input[type=color] { width: 48px; height: 48px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); cursor: pointer; }
+
+/* Download: says what it is, then two plain choices */
+.keep { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 16px; border-radius: 16px; background: var(--well); }
+.dl { grid-column: 1 / -1; font-size: var(--caption); color: var(--mute); } .dl b { display: block; color: var(--fg); font-size: var(--small); }
+.keep button { display: grid; justify-items: start; gap: 0; min-height: 64px; padding: 8px 16px; border: 0; border-radius: 12px; background: var(--accent); color: var(--on-accent); text-align: left; cursor: pointer; }
+.keep button b { font-size: var(--small); } .keep button span { font-size: var(--caption); opacity: .8; } .keep button:hover { filter: brightness(1.08); } .keep button:disabled { cursor: progress; opacity: .6; }
+
+#drop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 94%, transparent); color: var(--on-accent); font: 400 var(--display)/1 "Bagel Fat One", system-ui, sans-serif; opacity: 0; visibility: hidden; pointer-events: none; } #drop.on { opacity: 1; visibility: visible; }
+
+/* Phones: the preview holds the top half and stays there; the settings scroll underneath. */
+@media (max-width: 900px) {
+  body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; } body > * { flex: none; }
+  body > .tool { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; height: auto; } .view { order: -1; }
+  .view { flex: none; height: 46dvh; padding: 12px; background: var(--bg); }
+  .panel { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 20px 20px 40px; }
+  .flags button { height: 52px; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+@media (max-width: 360px) { .seg span { white-space: normal; line-height: 1.15; } }
+
+/* The parade */
+:root { --bg: #f8f7f2; --fg: #14235a; --panel: #fff; --line: #c9cde0; --mute: #4a5480; --accent: #e0262f; --on-accent: #fff; --pick: #e0262f; --well: #eef0f7; --on: #14235a; --on-fg: #fff; --stage: repeating-linear-gradient(-45deg, #fff 0 22px, #fff4f4 22px 44px); --ring: #e0262f; }
+.bunting { position: relative; display: flex; gap: 6px; height: 72px; padding-top: 10px; overflow: hidden; }
+.bunting::before { content: ''; position: absolute; inset: 6px -5% auto; height: 30px; border-top: 3px solid var(--fg); border-radius: 50%; }
+.bunting li { flex: none; width: 48px; height: 60px; background: #fff; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0; animation: flap 3s ease-in-out calc(var(--i) * -.21s) infinite alternate; }
+.bunting img { width: 100%; height: 62%; object-fit: cover; } @keyframes flap { to { transform: rotate(4deg); } }
+.head { padding: 4px 24px 16px; } .big { width: min(100%, 440px); height: auto; margin: 0 auto; overflow: visible; fill: var(--accent); filter: drop-shadow(0 4px 0 var(--fg)); } .big text { font: 400 300px "Bagel Fat One", system-ui, sans-serif; }
+body { display: flex; flex-direction: column; height: 100dvh; } body > * { flex: none; } .tool { flex: 1 1 auto; min-height: 0; height: auto; margin: 0 24px; grid-template-columns: minmax(0, 1fr) 400px; border: 4px solid var(--fg); border-radius: 28px; overflow: hidden; background: var(--panel); }
+.view { padding: 0; } .frame { max-height: none; border-radius: 0; } .panel { border-left: 4px solid var(--fg); }
+@media (max-width: 900px) { .bunting { height: 70px; } .bunting li { width: 44px; height: 56px; } .head { padding: 4px 20px 8px; } .big { width: 70%; } .tool { height: auto; margin: 0; border-width: 4px 0; border-radius: 0; } .panel { border-left: 0; border-top: 4px solid var(--fg); } .view { padding: 0; } }
+
+/* After the tool */
+body { display: block; height: auto; overflow: visible; }
+.first { display: flex; flex-direction: column; height: 100dvh; } .first > * { flex: none; } .first > .tool { flex: 1 1 auto; min-height: 0; margin-bottom: 24px; }
+.show { padding: 120px 40px 40px; } .show h2, .open h2 { margin: 0; font: 400 var(--display)/1 "Bagel Fat One", system-ui, sans-serif; color: var(--accent); text-align: center; text-wrap: balance; }
+.open { display: grid; justify-items: center; gap: 32px; margin-top: 120px; padding: 96px 40px; background: var(--fg); color: #fff; } .open h2 { color: #fff; }
+.open ul { display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); gap: 40px; font-size: var(--body); } .open b { display: block; font: 400 var(--heading)/1 "Bagel Fat One", system-ui, sans-serif; color: var(--lime); }
+.open .gh { min-height: 60px; padding: 8px 28px; border-radius: 12px; background: #fff; color: var(--fg); font-size: var(--body); }
+@media (max-width: 1100px) { .open ul { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { body { display: block; height: auto; overflow: visible; } .first > .tool { display: flex; flex-direction: column; margin-bottom: 0; } .show, .open { padding-inline: 20px; } .show { padding-top: 80px; } .open { margin-top: 80px; padding-block: 72px; } }
+
+/* The tool scrolls with the page, so every control can be reached. The preview keeps one size and stays in view:
+   beside the settings on wide screens, above them on phones, until the tool ends. Its sky lets white, red and navy
+   flags, and the silver balloon, all stand out. */
+:root { --sky: #829bc9; --stage: radial-gradient(circle at 50% 42%, #b2c4e4 0%, var(--sky) 72%); }
+.first { height: auto; min-height: 100dvh; } .first > .tool { flex: 1 0 auto; overflow: clip; }
+.panel { overflow: visible; }
+/* On wide screens the column under the preview is the same sky, so a tall settings column leaves no gap. */
+.view { display: block; align-self: stretch; background: var(--sky); } .frame { position: sticky; top: 0; height: max(440px, calc(100svh - 240px)); }
+@media (max-width: 900px) {
+  .first { display: block; min-height: 0; } .first > .tool { display: block; }
+  .view { position: sticky; top: 0; z-index: 5; height: 46svh; } .frame { position: relative; height: 100%; }
+}
+
+/* "Made with Flagtastic": 120 balloons made with the tool, a different set of world flags on every load (main.js
+   builds them), let go by thirty people over about four seconds when the section comes into view (main.js adds .up
+   and sets --rise to the section's height). They float up, some in front
+   of the heading and some behind, and out of the top. The section is four fifths the height the heart wall had. With reduced
+   motion they wait at the bottom, unreleased. */
+.show { position: relative; overflow: clip; container-type: inline-size; } .show h2 { position: relative; z-index: 1; }
+.sky { height: calc(((100cqw - 56px) / 8 + 40px) * .8); margin-top: 32px; }
+.sky li { position: absolute; left: var(--x); bottom: 0; z-index: var(--z); width: calc(120px * var(--s)); translate: 0 100%; }
+.sky img { width: 100%; height: auto; filter: drop-shadow(0 10px 10px rgb(20 35 90 / .22)); }
+.show.up .sky li { animation: away var(--t) cubic-bezier(.45, .05, .75, .75) var(--d) both; }
+.show.up .sky img { animation: sway 2.4s ease-in-out calc(var(--d) * -1) infinite alternate; }
+@keyframes away { from { translate: 0 100%; } to { translate: var(--w) calc(-1 * var(--rise, 900px) - 100%); } }
+@keyframes sway { from { rotate: -4deg; } to { rotate: 4deg; } }
+@media (max-width: 1100px) { .sky { height: calc(((100cqw - 24px) / 2 + 48px) * .8); } }
+@media (max-width: 900px) { .sky li { width: calc(64px * var(--s)); } }
+@media (prefers-reduced-motion: reduce) { .sky li { translate: 0 30%; } }
+/* The gap before the navy section belongs to this section, so the balloons rise from just above the navy. */
+.show { padding-top: 96px; padding-bottom: 112px; } .open { margin-top: 0; }
+@media (max-width: 900px) { .show { padding-top: 64px; padding-bottom: 76px; } }
+
+/* The bunting's pennants are all flag down to the tip, with a navy edge so white flags still show on the cream. */
+.bunting { filter: drop-shadow(0 0 1px var(--fg)) drop-shadow(0 2px 2px rgb(20 35 90 / .3)); } .bunting img { height: 100%; }

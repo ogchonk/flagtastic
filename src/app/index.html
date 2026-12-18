@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src blob:; base-uri 'none'; form-action 'none'">
+<title>Flagtastic</title>
+<meta name="description" content="Turn an SVG into a 3D heart, a 3D balloon or a flag, free, right in your browser. Nothing is uploaded.">
+<link rel="canonical" href="https://robbychoate.com/tools/svg-to-flag-maker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flagtastic">
+<meta property="og:title" content="Flagtastic">
+<meta property="og:description" content="Turn an SVG into a 3D heart, a 3D balloon or a flag, free, right in your browser. Nothing is uploaded.">
+<meta property="og:url" content="https://robbychoate.com/tools/svg-to-flag-maker/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Flagtastic">
+<meta name="twitter:description" content="Turn an SVG into a 3D heart, a 3D balloon or a flag, free, right in your browser. Nothing is uploaded.">
+<meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 1260'%3E%3Cpath fill='%23c4123f' d='M600 250C480 60 70 20 70 420c0 320 250 535 530 770 280-235 530-450 530-770C1130 20 720 60 600 250Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="first">
+<ul class="bunting" aria-hidden="true">
+  <li style="--i:0"><img src="flags/california.svg" alt=""></li>
+  <li style="--i:1"><img src="flags/new_mexico.svg" alt=""></li>
+  <li style="--i:2"><img src="flags/colorado.svg" alt=""></li>
+  <li style="--i:3"><img src="flags/alaska.svg" alt=""></li>
+  <li style="--i:4"><img src="flags/maryland.svg" alt=""></li>
+  <li style="--i:5"><img src="flags/arizona.svg" alt=""></li>
+  <li style="--i:6"><img src="flags/puerto_rico.svg" alt=""></li>
+  <li style="--i:7"><img src="flags/hawaii.svg" alt=""></li>
+  <li style="--i:8"><img src="flags/tennessee.svg" alt=""></li>
+  <li style="--i:9"><img src="flags/ohio.svg" alt=""></li>
+  <li style="--i:10"><img src="flags/wyoming.svg" alt=""></li>
+  <li style="--i:11"><img src="flags/south_carolina.svg" alt=""></li>
+  <li style="--i:12"><img src="flags/minnesota.svg" alt=""></li>
+  <li style="--i:13"><img src="flags/texas.svg" alt=""></li>
+  <li style="--i:14"><img src="flags/california.svg" alt=""></li>
+  <li style="--i:15"><img src="flags/new_mexico.svg" alt=""></li>
+  <li style="--i:16"><img src="flags/colorado.svg" alt=""></li>
+  <li style="--i:17"><img src="flags/alaska.svg" alt=""></li>
+  <li style="--i:18"><img src="flags/maryland.svg" alt=""></li>
+  <li style="--i:19"><img src="flags/arizona.svg" alt=""></li>
+  <li style="--i:20"><img src="flags/puerto_rico.svg" alt=""></li>
+  <li style="--i:21"><img src="flags/hawaii.svg" alt=""></li>
+  <li style="--i:22"><img src="flags/tennessee.svg" alt=""></li>
+  <li style="--i:23"><img src="flags/ohio.svg" alt=""></li>
+  <li style="--i:24"><img src="flags/wyoming.svg" alt=""></li>
+  <li style="--i:25"><img src="flags/south_carolina.svg" alt=""></li>
+  <li style="--i:26"><img src="flags/minnesota.svg" alt=""></li>
+  <li style="--i:27"><img src="flags/texas.svg" alt=""></li>
+</ul>
+<header class="head"><h1><svg class="big" viewBox="0 0 1600 380" role="img" aria-label="Flagtastic"><text x="8" y="280" textLength="1584" lengthAdjust="spacingAndGlyphs">Flagtastic!</text></svg></h1></header>
+<main class="tool">
+<section class="view" aria-label="Preview"><div class="frame">
+<div id="stage" tabindex="0" role="application" aria-label="Flag on a pole. Arrow keys turn it, Home resets it."></div>
+<div class="turn" id="turn" role="group" aria-label="Turn the flag"><button type="button" data-turn="0" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+</div></section>
+<section class="panel" aria-label="Make">
+<div class="what" id="what">
+<fieldset class="seg"><legend class="vh">Make</legend>
+  <label><input type="radio" name="make" value="heart"><span>3D heart</span></label>
+  <label><input type="radio" name="make" value="balloon"><span>3D balloon</span></label>
+  <label><input type="radio" name="make" value="flag" checked><span>Flag</span></label>
+</fieldset>
+<fieldset id="fits" class="seg" hidden><legend class="vh">Heart style</legend>
+  <label><input type="radio" name="kind" value="cut"><span>Cut to heart</span></label>
+  <label><input type="radio" name="kind" value="fit"><span>Fit inside</span></label>
+  <label><input type="radio" name="kind" value="heart"><span>Already a heart</span></label>
+</fieldset>
+<fieldset id="finish" class="seg" hidden><legend class="vh">Balloon style</legend>
+  <label><input type="radio" name="finish" value="shiny" checked><span>Shiny</span></label>
+  <label><input type="radio" name="finish" value="matte"><span>Matte</span></label>
+</fieldset>
+<fieldset id="hang" class="seg"><legend class="vh">Flag style</legend>
+  <label><input type="radio" name="hang" value="waving" checked><span>Waving</span></label>
+  <label><input type="radio" name="hang" value="straight"><span>Straight</span></label>
+</fieldset>
+</div>
+<div class="pick"><input type="file" id="file" accept=".svg,image/svg+xml" aria-describedby="private"><label for="file" id="file-label">Upload SVG</label><button type="button" id="sample" hidden>Try a sample</button></div>
+<p id="private" class="note">Nothing is uploaded. Your file stays on your device.</p>
+<p id="error" role="alert"></p>
+<ul class="flags" aria-label="Start from a state flag">
+  <li><button type="button" data-svg="texas" aria-label="Texas flag" aria-pressed="false"><img src="flags/texas.svg" alt=""></button></li>
+  <li><button type="button" data-svg="new_mexico" aria-label="New Mexico flag" aria-pressed="false"><img src="flags/new_mexico.svg" alt=""></button></li>
+  <li><button type="button" data-svg="colorado" aria-label="Colorado flag" aria-pressed="false"><img src="flags/colorado.svg" alt=""></button></li>
+  <li><button type="button" data-svg="alaska" aria-label="Alaska flag" aria-pressed="false"><img src="flags/alaska.svg" alt=""></button></li>
+  <li><button type="button" data-svg="maryland" aria-label="Maryland flag" aria-pressed="false"><img src="flags/maryland.svg" alt=""></button></li>
+  <li><button type="button" data-svg="arizona" aria-label="Arizona flag" aria-pressed="false"><img src="flags/arizona.svg" alt=""></button></li>
+  <li><button type="button" data-svg="puerto_rico" aria-label="Puerto Rico flag" aria-pressed="false"><img src="flags/puerto_rico.svg" alt=""></button></li>
+  <li><button type="button" data-svg="hawaii" aria-label="Hawaii flag" aria-pressed="false"><img src="flags/hawaii.svg" alt=""></button></li>
+</ul>
+<div id="made" hidden>
+<p id="status" role="status" class="vh"></p>
+<fieldset id="clear" class="seg" hidden><legend class="vh">Clear parts of your art</legend>
+  <label><input type="radio" name="clear" value="fill"><span>Fill clear parts</span></label>
+  <label><input type="radio" name="clear" value="cut"><span>Cut them away</span></label>
+</fieldset>
+<label class="color"><input type="color" id="color"><span>Fill color</span></label>
+<div class="keep"><p class="dl">Download <b id="dl-name"></b></p>
+<button type="button" id="svg"><b>Flat drawing</b><span>SVG</span></button><button type="button" id="glb"><b>3D model</b><span>GLB</span></button><span id="moves" class="vh"></span></div>
+</div>
+</section>
+</main>
+</div>
+<section class="show" aria-labelledby="show-h"><h2 id="show-h">Made with Flagtastic</h2>
+<ul class="sky"></ul></section>
+<section class="open" aria-labelledby="open-h"><h2 id="open-h">Free. Private. Open.</h2>
+<ul><li><b>Free</b> No sign-up, no watermark.</li><li><b>Private</b> Your SVG never leaves your browser.</li><li><b>Open</b> Every line of code is on GitHub.</li></ul>
+<a class="gh" href="https://github.com/ogchonk/flagtastic"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Read the code</a>
+</section>
+<div id="drop" aria-hidden="true"><span id="let-go">Let go to fly it</span></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

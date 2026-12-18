@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="800" viewBox="0 0 1200 800"
+     role="img" aria-label="Flag of New Mexico">
+  <title>Flag of New Mexico</title>
+  <desc>Red sun symbol on a yellow field.</desc>
+  <metadata>Flag of New Mexico. Flag Hearts — US States collection. © 2026 Robby Choate.</metadata>
+
+  <g id="new_mexico--field" fill="#FFD700">
+    <path d="M 0,0 L 1200,0 L 1200,800 L 0,800 Z"></path>
+  </g>
+  <g id="new_mexico--zia-sun">
+    <path d="M 637.67,235.6 L 637.67,564.4 M 612.55,209 L 612.55,591 M 587.45,209 L 587.45,591 M 562.33,235.6 L 562.33,564.4" fill="#000000" stroke="#BF0A30" stroke-width="18" stroke-linecap="round"></path>
+    <path d="M 435.6,362.33 L 764.4,362.33 M 409,387.45 L 791,387.45 M 409,412.55 L 791,412.55 M 435.6,437.67 L 764.4,437.67" fill="#000000" stroke="#BF0A30" stroke-width="18" stroke-linecap="round"></path>
+    <path d="M 662.17,400 A 62.17,62.17 0 0,1 600,462.17 A 62.17,62.17 0 0,1 537.83,400 A 62.17,62.17 0 0,1 600,337.83 A 62.17,62.17 0 0,1 662.17,400 Z" fill="#FFD700" stroke="#BF0A30" stroke-width="9"></path>
+  </g>
+</svg>

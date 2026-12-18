@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="600" viewBox="0 0 1200 600"
+     role="img" aria-label="Flag of Hawaii">
+  <title>Flag of Hawaii</title>
+  <desc>Eight white, red and blue stripes with the Union Jack in the canton.</desc>
+  <metadata>Flag of Hawaii. Flag Hearts — US States collection. © 2026 Robby Choate.</metadata>
+  <defs>
+    <clipPath id="hawaii--clip-c1"><path d="M 0,0 L 600,0 L 600,350 L 0,350 Z"></path></clipPath>
+    <clipPath id="hawaii--clip-c2"><path d="M 0,0 L 0,150 L 550,150 L 550,300 L 525,300 Z M 525,0 L 262.5,0 L 262.5,325 L 0,325 L 0,300 Z"></path></clipPath>
+  </defs>
+
+  <g id="hawaii--field-base" fill="#012169">
+    <path d="M 0,0 L 1200,0 L 1200,600 L 0,600 Z"></path>
+  </g>
+  <g id="hawaii--union-jack-diagonals" fill="#012169">
+    <path d="M 0,0 L 700,400 M 525,0 L 0,300" clip-path="url(#hawaii--clip-c1)" stroke="#FFFFFF" stroke-width="60"></path>
+    <path d="M 0,0 L 700,400 M 525,0 L 0,300" clip-path="url(#hawaii--clip-c2)" stroke="#C8102E" stroke-width="40"></path>
+  </g>
+  <g id="hawaii--union-jack-cross" fill="#012169">
+    <path d="M 262.5,0 L 262.5,350 M 0,150 L 600,150" stroke="#FFFFFF" stroke-width="100"></path>
+  </g>
+  <g id="hawaii--stripes">
+    <path d="M 1200,0 L 1200,100 L 550,100 L 525,75 L 525,0 Z M 1200,225 L 1200,325 L 525,325 L 525,225 Z M 1200,450 L 1200,600 L 0,600 L 0,450 Z" fill="#FFFFFF"></path>
+    <path d="M 1200,75 L 1200,180 L 0,180 L 0,120 L 525,120 L 525,75 Z M 1200,300 L 1200,375 L 0,375 L 0,300 Z M 1200,525 L 1200,600 L 0,600 L 0,525 Z M 232.5,0 L 292.5,0 L 292.5,325 L 232.5,325 Z" fill="#C8102E"></path>
+    <path d="M 1200,150 L 1200,212.5 L 525,212.5 L 525,150 Z" fill="#012169"></path>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="720" viewBox="0 0 1200 720"
+     role="img" aria-label="Flag of Minnesota">
+  <title>Flag of Minnesota</title>
+  <desc>Dark blue hoist shape with a white eight-pointed star beside a light blue fly.</desc>
+  <metadata>Flag of Minnesota. Flag Hearts — US States collection. © 2026 Robby Choate.</metadata>
+
+  <g id="minnesota--field-light-blue" fill="#52C9E8">
+    <path d="M 0,0 L 1200,0 L 1200,720 L 0,720 Z"></path>
+  </g>
+  <g id="minnesota--hoist-panel" fill="#002D5D">
+    <path d="M 0,0 L 672,0 L 468,360 L 672,720 L 0,720 Z"></path>
+  </g>
+  <g id="minnesota--north-star" fill="#FFFFFF">
+    <path d="M 252,228 L 210.67,327.78 L 251.38,370.62 L 310.45,369.11 Z"></path>
+    <path d="M 252,492 L 293.33,392.22 L 252.62,349.38 L 193.55,350.89 Z"></path>
+    <path d="M 345.34,266.66 L 245.56,307.99 L 244.05,367.07 L 286.89,407.77 Z"></path>
+    <path d="M 158.66,453.34 L 258.44,412.01 L 259.95,352.93 L 217.11,312.23 Z"></path>
+    <path d="M 345.34,453.34 L 304.01,353.56 L 244.93,352.05 L 204.23,394.89 Z"></path>
+    <path d="M 158.66,266.66 L 199.99,366.44 L 259.07,367.95 L 299.77,325.11 Z"></path>
+    <path d="M 120,360 L 219.78,401.33 L 262.62,360.62 L 261.11,301.55 Z"></path>
+    <path d="M 384,360 L 284.22,318.67 L 241.38,359.38 L 242.89,418.45 Z"></path>
+  </g>
+</svg>

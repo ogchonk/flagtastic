@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="800" viewBox="0 0 1200 800"
+     role="img" aria-label="Flag of Arizona">
+  <title>Flag of Arizona</title>
+  <desc>Thirteen red and gold rays over a blue lower half, with a copper star at the centre.</desc>
+  <metadata>Flag of Arizona. Flag Hearts — US States collection. © 2026 Robby Choate.</metadata>
+
+  <g id="arizona--field" fill="#00205B">
+    <path d="M 0,0 L 1200,0 L 1200,800 L 0,800 Z"></path>
+  </g>
+  <g id="arizona--upper-red" fill="#BF0A30">
+    <path d="M 0,0 L 1200,0 L 1200,400 L 0,400 Z"></path>
+  </g>
+  <g id="arizona--rays-gold" fill="#FED700">
+    <path d="M 1200,93.75 L 1200,260.42 L 600,400 Z M 889.58,0 L 1062.5,0 L 600,400 Z M 656.25,0 L 756.25,0 L 600,400 Z"></path>
+    <path d="M 0,93.75 L 0,260.42 L 600,400 Z M 310.42,0 L 137.5,0 L 600,400 Z M 543.75,0 L 443.75,0 L 600,400 Z"></path>
+  </g>
+  <g id="arizona--copper-star" fill="#CE5C17">
+    <path d="M 600,200 L 729.97,600 L 390.24,351.21 L 809.78,351.21 L 470.05,600 Z"></path>
+  </g>
+</svg>

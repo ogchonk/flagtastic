@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="800" viewBox="0 0 1200 800"
+     role="img" aria-label="Flag of Texas">
+  <title>Flag of Texas</title>
+  <desc>White star on a blue bar beside white and red horizontal bars.</desc>
+  <metadata>Flag of Texas. Flag Hearts — US States collection. © 2026 Robby Choate.</metadata>
+
+  <g id="texas--fly-white" fill="#FFFFFF">
+    <rect x="400" y="0" width="800" height="400"></rect>
+  </g>
+  <g id="texas--fly-red" fill="#BF0A30">
+    <rect x="400" y="400" width="800" height="400"></rect>
+  </g>
+  <g id="texas--hoist-bar" fill="#00205B">
+    <rect x="0" y="0" width="400" height="800"></rect>
+  </g>
+  <g id="texas--lone-star" fill="#FFFFFF">
+    <path d="M200,250L233.68,353.65L342.66,353.65L254.49,417.71L288.17,521.35L200,457.29L111.83,521.35L145.51,417.71L57.34,353.65L166.32,353.65Z"></path>
+  </g>
+</svg>
